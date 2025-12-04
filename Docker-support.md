@@ -21,7 +21,7 @@ There is a prebuilt image available on [Docker Hub](https://hub.docker.com/r/jav
 Image preload (optional)
 You can preload the image with the following command:
 
-docker pull javernaut/ffmpeg-android-maker
+`docker pull javernaut/ffmpeg-android-maker`
 
 This step is optional, because the docker run command automatically downloads the image if it is absent.
 
@@ -30,10 +30,7 @@ A Docker image has to be run in a container with docker run command. This comman
 
 The full pattern of the command looks like this:
 
-docker run --rm \
-  -v ${LOCAL_FAM_PATH}:/mnt/ffmpeg-android-maker \
-  -e FAM_ARGS="${FAM_ARGS}" \
-  javernaut/ffmpeg-android-maker
+`docker run --rm -v ${LOCAL_FAM_PATH}:/mnt/ffmpeg-android-maker -e FAM_ARGS="${FAM_ARGS}" javernaut/ffmpeg-android-maker`
 Here is what all these variables mean:
 
 LOCAL_FAM_PATH - the absolute path to the ffmpeg-android-maker on your machine.
@@ -41,14 +38,16 @@ FAM_ARGS - arguments that can be passed to the ffmpeg-android-maker script direc
 Examples:
 
 Compiling the FFmpeg without any external dependencies on Windows (note different slashes):
-docker run --rm ^
-  -v C:\path\to\ffmpeg-android-maker:/mnt/ffmpeg-android-maker ^
-  javernaut/ffmpeg-android-maker
+
+`docker run --rm -v C:\path\to\ffmpeg-android-maker:/mnt/ffmpeg-android-maker javernaut/ffmpeg-android-maker`
+
 Compiling FFmpeg with certain external libraries on macOS or Linux:
-docker run --rm \
-  -v /absolute/path/to/ffmpeg-android-maker:/mnt/ffmpeg-android-maker \
-  -e FAM_ARGS="-dav1d -vpx -lame -android=21" \
-  javernaut/ffmpeg-android-maker
+
+`docker run --rm 
+  -v /absolute/path/to/ffmpeg-android-maker:/mnt/ffmpeg-android-maker 
+  -e FAM_ARGS="-dav1d -vpx -lame -android=21" 
+  javernaut/ffmpeg-android-maker`
+
 * The -android=21 is necessary in this case because the encoder in libvpx uses API that is available only since Android API 21. Building only a decoder of libaom doesn't need this flag (the default API level is 19).
 
 Since the ffmpeg-android-maker sources are provided to the image (and not already embedded), you are able to modify it as you want on your workstation and execute it in Docker.
